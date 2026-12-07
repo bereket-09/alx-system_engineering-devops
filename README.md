@@ -1,42 +1,69 @@
-##Shell Scripting Basics Exercises
+# alx-system_engineering-devops
 
-Exercise 0: pwd === print working directory
+**My solutions for the ALX Software Engineering "System Engineering & DevOps" curriculum: shell scripting, networking, web servers, load balancing, configuration management, debugging and monitoring, one folder per project.**
 
-Exercise 1: ls === list directory contents
+## Project folders
 
-Exercise 2: cd === change directory
+| Folder | Topic |
+|--------|-------|
+| `0x00-shell_basics` | Basic navigation and file commands (`pwd`, `ls`, `cd`, `mv`, `ln`, magic files) |
+| `0x01-shell_permissions` | Users, groups, `chmod`, `chown`, `su`, `sudo` |
+| `0x02-shell_redirections` | Redirections, pipes, `head`/`tail`/`grep`/`find` one-liners |
+| `0x03-shell_variables_expansions` | Aliases, environment variables, arithmetic and brace expansion, rot13 and base conversion |
+| `0x04-loops_conditions_and_parsing` | Bash loops, conditions, `cut`, parsing `/etc/passwd` and Apache logs |
+| `0x05-processes_and_signals` | PIDs, `ps`, `kill`, signals, a PID-file manager and a zombie process in C |
+| `0x06-regular_expressions` | Ruby regex exercises (`.rb` files, phone numbers, repetition tokens) |
+| `0x07-networking_basics` | OSI model, network types, MAC/IP, TCP/UDP, ports, host reachability |
+| `0x08-networking_basics_2` | `/etc/hosts`, attached IPs, listening ports |
+| `0x09-web_infrastructure_design` | Web infrastructure design write-ups: simple stack, distributed, secured and monitored, scaled up |
+| `0x0A-configuration_management` | Puppet manifests: create a file, install a package, execute a command |
+| `0x0B-ssh` | SSH key pairs, client configuration, a Puppet SSH config manifest |
+| `0x0C-web_server` | Nginx install, domain name, redirection, custom 404 page, Puppet-based Nginx |
+| `0x0D-web_stack_debugging_0` | Debugging: get a web server to return a page |
+| `0x0E-web_stack_debugging_1` | Debugging: Nginx must listen on port 80 |
+| `0x0F-load_balancer` | Custom HTTP response header, HAProxy load balancer setup |
+| `0x10-https_ssl` | HTTPS/SSL: HAProxy SSL termination and HTTP to HTTPS redirect |
+| `0x11-what_happens_when_your_type_google_com_in_your_browser_and_press_enter` | Blog post and diagram on the request lifecycle |
+| `0x12-web_stack_debugging_2` | Debugging: run Nginx and the web stack as a non-root user |
+| `0x13-firewall` | `ufw` rules and port forwarding |
+| `0x14-mysql` | MySQL primary and replica configuration and backup script |
+| `0x15-api` | Python scripts using a REST API: gather data, export to CSV and JSON |
+| `0x16-api_advanced` | Reddit API: subscriber count, top ten, recursive listing, keyword count |
+| `0x17-web_stack_debugging_3` | Debugging with `strace`, fixed with a Puppet manifest |
+| `0x18-webstack_monitoring` | Datadog monitoring setup |
+| `0x19-postmortem` | Incident postmortem and blog post |
+| `0x1A-application_server` | Gunicorn service and config, Nginx config for an application server, no-downtime reload |
+| `0x1B-web_stack_debugging_4` | Debugging with Puppet: resource-limit fixes |
+| `attack_is_the_best_defense` | Security exercises: packet sniffing and a dictionary attack |
+| `command_line_for_the_win` | Command-line game solutions and notes |
+| `old-ssh`, `old-web_server` | Earlier copies of the SSH and web server projects |
+| `img/` | Images used by the project write-ups |
 
-Exercise 3: ls -l === list directory contents in long form
+## How to run
 
-Exercise 4: ls -la === list directory contents in long form, including hidden files
+Bash tasks are standalone scripts with a shebang. Make them executable and run them on an Ubuntu host (several change system state, so use a disposable VM or container):
 
-Exercise 5: ls -la Note: Are files inherently ordered?
+```bash
+cd 0x04-loops_conditions_and_parsing
+chmod +x 10-fizzbuzz
+./10-fizzbuzz
+```
 
-Exercise 6: mkdir /tmp/my_first_directory Create a my_first_directory  directory inside the tmp directory
+Other tool-specific tasks:
 
-Exercise 7: mv /tmp/betty /tmp/my_first_directory/betty Move file betty, which is located inside the tmp directory, to the my_first_directory  directory, which is also located inside the tmp directory. This exercise required some dir traversing.
+```bash
+# Puppet manifests (0x0A, 0x0B, 0x0C, 0x17, 0x1B)
+puppet apply 0-create_a_file.pp
 
-Exercise 8: rm /tmp/my_first_directory/betty Remove file betty located in tmp/my_first_directory directory.
+# Ruby regex (0x06)
+ruby 0-simply_match_school.rb <text>
 
-Exercise 9: rmdir /tmp/my_first_directory Remove directory my_first_directory located in directory tmp.
+# Python API scripts (0x15, 0x16)
+python3 0-gather_data_from_an_API.py <employee_id>
+```
 
-Exercise 10: cd - Change directory to the previous directory you were in.
+Server-side tasks (Nginx, HAProxy, MySQL, Gunicorn, Datadog) expect you to supply your own hosts and credentials; none are included in this repository.
 
-Exercise 11: ls -la . .. /boot List all files/directories, including hidden files/directories, from 3 separate directories: current directory, parent of working directory, and /boot directory. The ls command allows multiple directories to be listed separated by spaces.
+## Author
 
-Exercise 12: file /tmp/iamafile Prints the type of file iamafile.
-
-Exercise 13: ln -s /bin/ls ls Create a symbolic link named ls for /bin/ls
-
-Exercise 14: cp -u *.html .. Copy all html files from the current directory to the parent directory, but only copy files that didn't exist in the parent directory or are newer versions than the ones that already exist in the parent directory. The -u option didn't show on the terminal manual page. The -u option copies the file into the directory if its a newer version. If the file doesn't exist in the directory, it will copy over. The -n option works for copying files that don't exist in the parent directory, but it doesn't check if the file is a newer version or not.
-
-Exercise 15: mv [[:upper:]]* /tmp/u Move all files that begin with a capital letter to /tmp/u
-
-Exercise 16: rm *~ Deletes all files in the current directory that end with a ~
-
-Exercise 17: mkdir -p welcome/to/school Create directory welcome in current directory. Create directory to inside directory welcome. Create directory school inside directory to. The -p option creates any intermediate directories in the path argument.
-
-Exercise 18: ls -pam List all files and directories of the current directory, separated by commas. Directory names should end with a /. The listing should be alph ordered, except for dot (.) or dot dot (..), which should be listed at the beginning. The -a option is to show any hidden files. The -p option writes a / at the end of directory names. The -m option streams the output, separating each listing with commas.
-
-Exercise 19: 0 string SCHOOL  School data !:mime School Create a magic file called school.mgc that can be used with the command file to detect School data files. School data files always contain "SCHOOL" at offset 0.
-This exercise was much different from the previous exercises. From what I understand, the magic file is used to detect patterns in files and will give a specified output depending on a matching pattern. The first argument is a number representing the offset. The second argument is the data type you are searching for. In our case, it is a string. The third argument is the data you are searching for. In our case, "SCHOOL", which we specified as a string in the second argument. The fourth argument is the message you want to output on match. If the search matches, it will output this message. The last argument is separated by a line. Since the fourth argument can be long and contain multiple strings, we separate the fourth and fifth arguments with this new line. This last argument can be multiple different things. In this case, a MIME type. According to bash manual, a "MIME type is given on a separate line, which must be the next non-blank or comment line after the magic line that identifies the file type". I knew to search for a MIME type because the example provided: $ file --mime-type -m holberton.mgc * The above returns message "School" when matching a MIME ?? Not exactly sure, but this is what I can tell from what I've tested out and can see from the output and examples. $ file -m school.mgc * The above will return message "SCHOOL data" for any offset 0 "School" matches. A cool thing to note is that the file command is compiling and running the magic file. So there is no need to compile to magic "permanently". NOTE: Compiling a magic source file: $ file -C -m .mgc This produces the compiled magic file. $ file -i -m .mgc * This allows you to use the compiled file by specifying its name using the -m switch again.
+- Bereket Zelalem
